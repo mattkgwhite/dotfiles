@@ -28,11 +28,25 @@ These rules bias toward caution over speed; use judgment on trivial tasks.
 ## Environment & Shell
 
 - **Shell**: The user uses `zsh` on this machine. ALWAYS generate zsh-compatible commands if a command is intended to be run by the user. Shell scripts can use bash/sh syntax.
-  - Use `(cmd)` for substitution, not `$(cmd)`.
-  - Use `set -gx VAR val` for exports.
-  - Use `and`/`or` for logic.
+  - Use `$(command)` for substitution, not `$(cmd)`.
+  - Use `export NAME=value`
+  - Use `&&`or `||` for logic.
 - Both macOS and Linux are in use; anything written for the shell must work on both.
 - Dotfiles are managed with mise (repo: `~/.dotfiles`, applied with `mise dotfiles apply`). Edit dotfiles in the repo, not the rendered files in `$HOME`; most deployed files are symlinks into it.
+
+## Secret management
+
+- Use the project's documented secret provider. For local development with
+  1Password, use the project's designated development Environment or `op://`
+  references. Keep vault, item, and environment details in project docs.
+- Use the official 1Password Environments MCP server for environment setup and
+  checking variable names. Deliver values to the intended application through
+  `op run` or an existing 1Password-managed `.env` mount.
+- Keep secret values out of chat, logs, command arguments, and Git. Do not
+  print the process environment or read mounted `.env` files into agent
+  output. Verify access through the application's behavior.
+- Use 1Password's own authorization prompts. Ask before creating, changing,
+  rotating, or deleting credentials or expanding access.
 
 ## Preferred Tools
 
@@ -48,7 +62,7 @@ The following modern tools are available and preferred over their traditional co
 - **DNS Resolving**: `doggo` instead of `dig`
 - **Web Search**: `kagi` (kagi-cli) instead of built-in web search when available. `kagi search "query"` and `kagi quick "question"` output JSON by default (pipe to `jq`); `kagi summarize --subscriber --url <url>` summarizes a page. Some features are also exposed as MCP tools (server: `kagi`).
 
-## Memory
+## Instruction and skill locations
 
 | Scope | Deployed path |
 | --- | --- |
